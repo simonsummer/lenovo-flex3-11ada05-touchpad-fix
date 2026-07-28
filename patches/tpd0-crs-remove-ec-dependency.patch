@@ -1,0 +1,65 @@
+--- dsdt-orig.dsl	2026-07-28 16:55:08.309093725 +0200
++++ dsdt.dsl	2026-07-28 17:13:29.104560539 +0200
+@@ -18,7 +18,7 @@
+  *     Compiler ID      "INTL"
+  *     Compiler Version 0x20180313 (538444563)
+  */
+-DefinitionBlock ("", "DSDT", 1, "LENOVO", "AMD", 0x00001000)
++DefinitionBlock ("", "DSDT", 1, "LENOVO", "AMD", 0x00002000)
+ {
+     External (_PR_.POWS, UnknownObj)
+     External (_SB_.ALIB, MethodObj)    // 2 Arguments
+@@ -6727,15 +6727,7 @@
+                         }
+                         Case (0x01)
+                         {
+-                            If ((^^^PCI0.LPC0.H_EC.ECRD (RefOf (^^^PCI0.LPC0.H_EC.TPTY)) == 0x01))
+-                            {
+-                                Return (0x01)
+-                            }
+-
+-                            If ((^^^PCI0.LPC0.H_EC.ECRD (RefOf (^^^PCI0.LPC0.H_EC.TPTY)) == 0x02))
+-                            {
+-                                Return (0x20)
+-                            }
++                            Return (0x01)
+                         }
+                         Default
+                         {
+@@ -6769,29 +6761,14 @@
+                             0x0009
+                         }
+                 })
+-                If ((^^^PCI0.LPC0.H_EC.ECRD (RefOf (^^^PCI0.LPC0.H_EC.TPTY)) == 0x01))
++                Name (SBFB, ResourceTemplate ()
+                 {
+-                    Name (SBFB, ResourceTemplate ()
+-                    {
+-                        I2cSerialBusV2 (0x0015, ControllerInitiated, 0x00061A80,
+-                            AddressingMode7Bit, "\\_SB.I2CD",
+-                            0x00, ResourceConsumer, , Exclusive,
+-                            )
+-                    })
+-                    Return (ConcatenateResTemplate (SBFB, SBFG))
+-                }
+-
+-                If ((^^^PCI0.LPC0.H_EC.ECRD (RefOf (^^^PCI0.LPC0.H_EC.TPTY)) == 0x02))
+-                {
+-                    Name (SBFC, ResourceTemplate ()
+-                    {
+-                        I2cSerialBusV2 (0x002C, ControllerInitiated, 0x00061A80,
+-                            AddressingMode7Bit, "\\_SB.I2CD",
+-                            0x00, ResourceConsumer, , Exclusive,
+-                            )
+-                    })
+-                    Return (ConcatenateResTemplate (SBFC, SBFG))
+-                }
++                    I2cSerialBusV2 (0x0015, ControllerInitiated, 0x00061A80,
++                        AddressingMode7Bit, "\\_SB.I2CD",
++                        0x00, ResourceConsumer, , Exclusive,
++                        )
++                })
++                Return (ConcatenateResTemplate (SBFB, SBFG))
+             }
+         }
+     }

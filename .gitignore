@@ -1,0 +1,6 @@
+build/
+*.hex
+*.dat
+
+# acpidump erzeugt msdm.dat mit dem Windows-Lizenzschluessel - nie committen
+msdm.dat
